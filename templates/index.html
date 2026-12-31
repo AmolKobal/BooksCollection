@@ -6,29 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Collection Manager</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <style>
-        /* Background pattern with repeating book motif */
-        body {
-            /* background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23f0f2f5' opacity='0.95'/%3E%3Cg opacity='0.12'%3E%3Crect x='20' y='30' width='60' height='80' fill='%23667eea' rx='3'/%3E%3Crect x='23' y='33' width='54' height='74' fill='%23764ba2' rx='2'/%3E%3Cline x1='50' y1='33' x2='50' y2='107' stroke='%23fff' stroke-width='1' opacity='0.6'/%3E%3Crect x='120' y='50' width='50' height='70' fill='%23f093fb' rx='2'/%3E%3Crect x='123' y='53' width='44' height='64' fill='%234facfe' rx='1'/%3E%3Crect x='50' y='140' width='55' height='45' fill='%2343e97b' rx='2'/%3E%3Crect x='53' y='143' width='49' height='39' fill='%2338f9d7' rx='1'/%3E%3C/g%3E%3Cg opacity='0.08'%3E%3Ccircle cx='30' cy='20' r='3' fill='%23667eea'/%3E%3Ccircle cx='170' cy='40' r='2' fill='%23f093fb'/%3E%3Ccircle cx='150' cy='180' r='2.5' fill='%2343e97b'/%3E%3C/g%3E%3C/svg%3E"); */
-            background-image: url("/static/images/book1.png");
-            background-color: #667eea;
-            background-attachment: fixed;
-            background-size: 100px 100px;
-            background-position: 0 0;
-            background-repeat: repeat;
-        }
-    </style>
 </head>
 
 <body>
     <div class="container">
         <header>
-            <!-- <h1> 📚 Book Collection Manager</h1> -->
-            <h1>
-                <img src="/static/images/book4.png" width="60" height="60" alt="Book Icon" style="opacity: 0.7;"> Book
-                Collection Manager
-            </h1>
-            <p class="subtitle">Manage your personal book collection</p>
+            <div class="brand-mark" aria-hidden="true"><img
+                    src="{{ url_for('static', filename='images/brand-logo.png') }}" alt="Book Collection Manager"></div>
+            <div class="header-copy">
+                <h1>Book Collection Manager</h1>
+                <p class="subtitle">Manage your personal book collection</p>
+            </div>
         </header>
 
         <main>
@@ -176,7 +164,7 @@
         </main>
 
         <footer>
-            <p>&copy; 2024 Book Collection Manager | Phase I - In-Memory Storage</p>
+            <p>&copy; 2026 Book Collection Manager | Personal Library</p>
         </footer>
     </div>
 

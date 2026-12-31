@@ -284,7 +284,7 @@ function deleteBook(bookId) {
     document.getElementById('deleteBookTitle').textContent = bookTitle;
 
     const deleteModal = document.getElementById('deleteModal');
-    deleteModal.style.display = 'block';
+    deleteModal.style.display = 'flex';
 }
 
 // Close delete modal
