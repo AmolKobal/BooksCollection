@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <!-- Light background -->
+  <rect width="100" height="100" fill="#f8f9fa" opacity="0.9"/>
+  
+  <!-- Small book pattern -->
+  <g opacity="0.15">
+    <!-- Book 1 -->
+    <rect x="10" y="20" width="30" height="40" fill="#667eea" rx="2"/>
+    <rect x="12" y="22" width="26" height="36" fill="#764ba2" rx="1"/>
+    <line x1="25" y1="22" x2="25" y2="58" stroke="#fff" stroke-width="0.5" opacity="0.5"/>
+    
+    <!-- Book 2 -->
+    <rect x="50" y="35" width="25" height="35" fill="#f093fb" rx="2"/>
+    <rect x="52" y="37" width="21" height="31" fill="#4facfe" rx="1"/>
+    
+    <!-- Book 3 -->
+    <rect x="25" y="70" width="20" height="20" fill="#43e97b" rx="1"/>
+    <rect x="27" y="72" width="16" height="16" fill="#38f9d7" rx="0.5"/>
+    
+    <!-- Decorative dots -->
+    <circle cx="15" cy="15" r="2" fill="#667eea" opacity="0.6"/>
+    <circle cx="75" cy="20" r="1.5" fill="#f093fb" opacity="0.6"/>
+    <circle cx="65" cy="80" r="1" fill="#43e97b" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <pattern id="bookPattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+      <!-- Background -->
+      <rect width="200" height="200" fill="#f0f2f5" opacity="0.95"/>
+      
+      <!-- Large decorative books -->
+      <g opacity="0.12">
+        <!-- Book 1 - Top Left -->
+        <rect x="20" y="30" width="60" height="80" fill="#667eea" rx="3"/>
+        <rect x="23" y="33" width="54" height="74" fill="#764ba2" rx="2"/>
+        <line x1="50" y1="33" x2="50" y2="107" stroke="#fff" stroke-width="1" opacity="0.6"/>
+        <circle cx="35" cy="60" r="2" fill="#fff" opacity="0.4"/>
+        <circle cx="65" cy="70" r="1.5" fill="#fff" opacity="0.4"/>
+        
+        <!-- Book 2 - Top Right -->
+        <rect x="120" y="50" width="50" height="70" fill="#f093fb" rx="2"/>
+        <rect x="123" y="53" width="44" height="64" fill="#4facfe" rx="1"/>
+        <line x1="145" y1="53" x2="145" y2="117" stroke="#fff" stroke-width="0.8" opacity="0.5"/>
+        
+        <!-- Book 3 - Bottom -->
+        <rect x="50" y="140" width="55" height="45" fill="#43e97b" rx="2"/>
+        <rect x="53" y="143" width="49" height="39" fill="#38f9d7" rx="1"/>
+        <circle cx="65" cy="160" r="1.5" fill="#fff" opacity="0.4"/>
+        <circle cx="95" cy="170" r="1" fill="#fff" opacity="0.4"/>
+      </g>
+      
+      <!-- Accent decorative elements -->
+      <g opacity="0.08">
+        <circle cx="30" cy="20" r="3" fill="#667eea"/>
+        <circle cx="170" cy="40" r="2" fill="#f093fb"/>
+        <circle cx="150" cy="180" r="2.5" fill="#43e97b"/>
+        <circle cx="25" cy="165" r="1.5" fill="#4facfe"/>
+      </g>
+    </pattern>
+  </defs>
+  
+  <rect width="200" height="200" fill="url(#bookPattern)"/>
+</svg>

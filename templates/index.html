@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Collection Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Background pattern with repeating book motif */
+        body {
+            /* background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23f0f2f5' opacity='0.95'/%3E%3Cg opacity='0.12'%3E%3Crect x='20' y='30' width='60' height='80' fill='%23667eea' rx='3'/%3E%3Crect x='23' y='33' width='54' height='74' fill='%23764ba2' rx='2'/%3E%3Cline x1='50' y1='33' x2='50' y2='107' stroke='%23fff' stroke-width='1' opacity='0.6'/%3E%3Crect x='120' y='50' width='50' height='70' fill='%23f093fb' rx='2'/%3E%3Crect x='123' y='53' width='44' height='64' fill='%234facfe' rx='1'/%3E%3Crect x='50' y='140' width='55' height='45' fill='%2343e97b' rx='2'/%3E%3Crect x='53' y='143' width='49' height='39' fill='%2338f9d7' rx='1'/%3E%3C/g%3E%3Cg opacity='0.08'%3E%3Ccircle cx='30' cy='20' r='3' fill='%23667eea'/%3E%3Ccircle cx='170' cy='40' r='2' fill='%23f093fb'/%3E%3Ccircle cx='150' cy='180' r='2.5' fill='%2343e97b'/%3E%3C/g%3E%3C/svg%3E"); */
+            background-image: url("/static/images/book1.png");
+            background-color: #667eea;
+            background-attachment: fixed;
+            background-size: 100px 100px;
+            background-position: 0 0;
+            background-repeat: repeat;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <!-- <h1> 📚 Book Collection Manager</h1> -->
+            <h1>
+                <img src="/static/images/book4.png" width="60" height="60" alt="Book Icon" style="opacity: 0.7;"> Book
+                Collection Manager
+            </h1>
+            <p class="subtitle">Manage your personal book collection</p>
+        </header>
+
+        <main>
+            <!-- Add New Book button (opens modal) -->
+            <section class="actions-row" style="margin-bottom:18px;">
+                <button class="btn btn-primary" onclick="openBookModal()">➕ Add New Book</button>
+            </section>
+
+            <!-- Book Form Modal -->
+            <div id="bookModal" class="modal">
+                <div class="modal-content modal-large">
+                    <div class="modal-header">
+                        <h2 id="formTitle">Add New Book</h2>
+                        <button class="modal-close" onclick="closeBookModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="bookForm" onsubmit="handleFormSubmit(event)">
+                            <div class="form-group">
+                                <label for="title">Title *</label>
+                                <input type="text" id="title" name="title" required placeholder="Enter book title">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="author">Author *</label>
+                                <input type="text" id="author" name="author" required placeholder="Enter author name">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="isbn">ISBN</label>
+                                    <input type="text" id="isbn" name="isbn" placeholder="Enter ISBN (optional)">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="publication_date">Publication Date</label>
+                                    <input type="date" id="publication_date" name="publication_date">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="genres">Genres (comma-separated)</label>
+                                <input type="text" id="genres" name="genres"
+                                    placeholder="e.g., Fiction, Adventure, Fantasy">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea id="description" name="description" rows="3"
+                                    placeholder="Book description (optional)"></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="reading_status">Reading Status</label>
+                                    <select id="reading_status" name="reading_status">
+                                        <option value="not_started">Not Started</option>
+                                        <option value="reading">Currently Reading</option>
+                                        <option value="completed">Completed</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="purchase_status">Purchase Status</label>
+                                    <select id="purchase_status" name="purchase_status">
+                                        <option value="want_to_buy">Want to Buy</option>
+                                        <option value="purchased">Purchased</option>
+                                        <option value="borrowed">Borrowed</option>
+                                        <option value="own">Own</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="rating">Rating (1-5)</label>
+                                    <input type="number" id="rating" name="rating" min="1" max="5" placeholder="1-5">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bookImage">Book Image</label>
+                                <div class="image-upload-container">
+                                    <input type="file" id="bookImage" name="bookImage" accept="image/*"
+                                        onchange="handleImagePreview(event)">
+                                    <div id="imagePreview" class="image-preview" style="display: none;">
+                                        <img id="previewImg" src="" alt="Book preview">
+                                        <button type="button" class="btn btn-sm btn-danger"
+                                            onclick="removeImage()">Remove
+                                            Image</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Book</button>
+                                <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-container">
+                    <h3>Filter Books</h3>
+                    <div class="filter-group">
+                        <select id="filterReadingStatus" onchange="applyFilters()">
+                            <option value="">All Reading Status</option>
+                            <option value="not_started">Not Started</option>
+                            <option value="reading">Currently Reading</option>
+                            <option value="completed">Completed</option>
+                        </select>
+
+                        <select id="filterPurchaseStatus" onchange="applyFilters()">
+                            <option value="">All Purchase Status</option>
+                            <option value="want_to_buy">Want to Buy</option>
+                            <option value="purchased">Purchased</option>
+                            <option value="borrowed">Borrowed</option>
+                            <option value="own">Own</option>
+                        </select>
+
+                        <input type="text" id="filterAuthor" placeholder="Filter by author..." onkeyup="applyFilters()">
+
+                        <button class="btn btn-reset" onclick="clearFilters()">Clear Filters</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Books Display Section -->
+            <section class="books-section">
+                <div class="books-container">
+                    <div class="section-header">
+                        <h2>Your Books</h2>
+                        <span id="bookCount" class="book-count">0 books</span>
+                    </div>
+
+                    <div id="booksTable" class="books-grid">
+                        <!-- Books will be rendered here -->
+                    </div>
+
+                    <div id="emptyState" class="empty-state">
+                        <p>📚 No books yet. Add one to get started!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Book Collection Manager | Phase I - In-Memory Storage</p>
+        </footer>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Delete</h2>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="deleteBookTitle"></strong>?</p>
+                <p class="modal-warning">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
